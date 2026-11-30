@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  /* Brand: deep forest green on warm paper, from the UI reference sheets.
+     The zinc scale is re-tinted warm (cream surfaces, green-black ink) so every page follows the theme. */
+  --color-zinc-50: #f7f5ef;
+  --color-zinc-100: #efebe2;
+  --color-zinc-200: #e3ded2;
+  --color-zinc-300: #cdc7b9;
+  --color-zinc-400: #9f9a8e;
+  --color-zinc-500: #737a74;
+  --color-zinc-600: #56605a;
+  --color-zinc-700: #3c4640;
+  --color-zinc-800: #26312b;
+  --color-zinc-900: #19241f;
+  --color-zinc-950: #101b16;
+
+  --color-accent-50: #ecf5f0;
+  --color-accent-100: #d6eadf;
+  --color-accent-200: #b3d6c3;
+  --color-accent-300: #84bc9e;
+  --color-accent-400: #4c9b74;
+  --color-accent-500: #2b8058;
+  --color-accent-600: #216b4a;
+  --color-accent-700: #1b5a3f;
+  --color-accent-800: #144732;
+  --color-accent-900: #0f3526;
+
+  /* Warm highlight for promotion and ratings (the orange "Promote" buttons and stars in the references). */
+  --color-sun-50: #fff4e8;
+  --color-sun-100: #ffe3c6;
+  --color-sun-500: #f0892b;
+  --color-sun-600: #d9721b;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  /* backwards, not both: a lingering transform would trap position:fixed dialogs inside the page wrapper */
+  --animate-rise: rise 0.9s var(--ease-out-expo) backwards;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 5s ease-in-out infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-draw: draw 1.8s var(--ease-out-expo) forwards;
+
+  /* Floating icon tiles around the hero illustration, and its soft pulsing glow. */
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(-3deg); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.06); }
+  }
+  --animate-twinkle: twinkle 2.8s ease-in-out infinite;
+  --animate-dash: dash 18s linear infinite;
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+  }
+  /* Dashed flight path that keeps moving toward the paper plane. */
+  @keyframes dash {
+    to { stroke-dashoffset: -260; }
+  }
+  /* Line charts draw themselves in (stroke-dasharray set on the path). */
+  @keyframes draw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.9); opacity: 0; }
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply overflow-x-clip bg-zinc-50 text-zinc-950 antialiased;
+  /* Soft green washes at the page edges, like the leaf shapes framing the reference screens. */
+  background-image:
+    radial-gradient(48rem 32rem at 100% 0%, rgb(214 234 223 / 0.55), transparent 70%),
+    radial-gradient(40rem 28rem at 0% 100%, rgb(214 234 223 / 0.45), transparent 70%);
+  background-attachment: fixed;
+}
+
+::selection {
+  @apply bg-accent-100 text-accent-700;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-accent-600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
