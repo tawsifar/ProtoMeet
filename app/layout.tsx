@@ -3,6 +3,7 @@ import { GeistSans, GeistMono } from "geist/font";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
+import { PrototypeBanner, PrototypeNotice } from "@/components/layout/prototype";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,9 +17,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="flex min-h-[100dvh] flex-col font-sans">
         <SmoothScroll />
+        <PrototypeBanner />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <PrototypeNotice />
       </body>
     </html>
   );

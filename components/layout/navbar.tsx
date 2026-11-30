@@ -18,7 +18,8 @@ const LINKS = [
   { href: "/dashboard", label: "Preview workspace" },
 ];
 
-// Front-end prototype: no accounts yet. "Preview workspace" shows the signed-in look with sample data.
+// Front-end prototype: no accounts yet. "Preview workspace" shows the signed-in look with sample data,
+// and Log in / Get started open screens whose sign-in is not connected yet.
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const persona = usePersona();
@@ -58,18 +59,18 @@ export function Navbar() {
           </DockItem>
           {me ? (
             <>
-              {/* Unread badge only; messaging is not part of this prototype. */}
+              {/* Sample unread count for the previewed side */}
               <DockItem mouseX={mouseX} max={1.35}>
-                <span aria-label={`Messages, ${me.unread} unread`} className="relative grid size-10 cursor-default place-items-center rounded-full text-zinc-700">
+                <Link href="/messages" aria-label={`Messages, ${me.unread} unread`} className="relative grid size-10 place-items-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-100">
                   <ChatsCircle size={20} />
                   <span className="absolute top-1 right-1 grid min-w-4 place-items-center rounded-full bg-accent-600 px-1 text-[10px] leading-4 font-medium text-white">{me.unread}</span>
-                </span>
+                </Link>
               </DockItem>
               <DockItem mouseX={mouseX}>
-                <span className="inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-sm text-zinc-700">
+                <Link href="/dashboard" className="inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-sm text-zinc-700 transition-colors hover:bg-zinc-100">
                   <Avatar name={me.name} size={26} />
                   <span className="max-w-28 truncate">{me.name.split(" ")[0]}</span>
-                </span>
+                </Link>
               </DockItem>
               <DockItem mouseX={mouseX}>
                 <button type="button" onClick={() => setPersona(null)} aria-label="Exit preview" title="Exit preview" className="grid size-10 place-items-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-100">
@@ -117,7 +118,7 @@ export function Navbar() {
             {me ? (
               <div className="mt-2 flex items-center gap-3 border-t border-zinc-100 px-4 pt-3">
                 <Avatar name={me.name} size={30} />
-                <span className="flex-1 text-sm text-zinc-700">{me.name} · {me.unread} unread messages</span>
+                <Link href="/messages" onClick={() => setOpen(false)} className="flex-1 text-sm text-zinc-700">{me.name} · {me.unread} unread messages</Link>
                 <button type="button" onClick={() => setPersona(null)} className="text-sm text-zinc-500 underline-offset-4 hover:underline">Exit preview</button>
               </div>
             ) : (

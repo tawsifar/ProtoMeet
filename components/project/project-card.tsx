@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { motion } from "motion/react";
 import { BookmarkSimple, MapPin, Scales, SealCheck, Sparkle, Trophy, Users } from "@phosphor-icons/react";
@@ -40,7 +41,7 @@ export function ProjectCard({ project, sponsored, why, saved, onSave, compared, 
       className={clsx(
         "group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border bg-white",
         "shadow-[0_1px_2px_rgba(16,27,22,0.04),0_16px_32px_-24px_rgba(20,71,50,0.28)] transition-[transform,box-shadow,border-color] duration-500 ease-out-expo",
-        "hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(16,27,22,0.04),0_28px_48px_-26px_rgba(20,71,50,0.4)]",
+        "hover:-translate-y-1 hover:shadow-[0_1px_2px_rgba(16,27,22,0.04),0_28px_48px_-26px_rgba(20,71,50,0.4)] has-[a:active]:scale-[0.99]",
         compared ? "border-accent-500 ring-2 ring-accent-100" : "border-zinc-200/70",
       )}
     >
@@ -122,7 +123,10 @@ export function ProjectCard({ project, sponsored, why, saved, onSave, compared, 
 
         <div className="flex-1">
           <h3 className="flex items-center gap-1.5 text-lg font-semibold tracking-tight text-zinc-950">
-            {project.name}
+            {/* Stretched link: the whole card opens the project, buttons sit above it. */}
+            <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 after:rounded-[1.25rem] focus-visible:outline-none">
+              {project.name}
+            </Link>
             {hack?.verified && <SealCheck size={18} weight="fill" className="text-accent-600" aria-label="Organizer verified" />}
           </h3>
           <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-zinc-600">{project.pitch}</p>

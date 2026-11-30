@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Gauge, PaperPlaneTilt, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import clsx from "clsx";
 import type { Project } from "@/lib/data";
@@ -70,8 +71,9 @@ export function HeroArt({ projects }: { projects: Project[] }) {
 
       {/* Floating project cards: real listings, not mock-ups */}
       {projects.slice(0, 3).map((p, i) => (
-        <div
+        <Link
           key={p.id}
+          href={`/projects/${p.slug}`}
           className={clsx(
             "group absolute hidden animate-float items-center gap-3 rounded-2xl border border-white/70 bg-white/95 p-2.5 pr-4 shadow-[0_24px_44px_-20px_rgba(20,71,50,0.45)] backdrop-blur transition-shadow hover:shadow-[0_28px_50px_-18px_rgba(20,71,50,0.6)] sm:flex",
             SPOT[i],
@@ -87,7 +89,7 @@ export function HeroArt({ projects }: { projects: Project[] }) {
               <Gauge size={13} weight="fill" className="text-sun-500" /> {p.readiness} readiness
             </span>
           </span>
-        </div>
+        </Link>
       ))}
     </div>
   );
