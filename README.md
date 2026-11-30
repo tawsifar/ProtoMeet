@@ -2,7 +2,11 @@
 
 **Where prototypes meet potential backers.**
 
-ProtoMeet is a marketplace that gives hackathon projects a second life. Builders list what they made at a hackathon, with numbers that can be checked. Investors, mentors and incubators find those projects, compare them and connect with the teams, across Bangladesh and not only in Dhaka.
+Most hackathon projects never become real products. Builders look for investors but can't find them, while investors look for promising projects but can't find the right ones.
+
+ProtoMeet brings both sides together. Builders list their hackathon projects with traction that can be checked, and investors, mentors and incubators from all around Bangladesh find, compare and connect with them directly. When a prototype meets the right backer, it can grow into a real business, creating more entrepreneurs, more jobs and a stronger economy.
+
+ProtoMeet primarily supports **UN SDG target 8.3** (entrepreneurship, job creation and the growth of small businesses) and also **target 9.3**, helping early-stage ventures across Bangladesh reach the investors and markets they need to grow nationally and worldwide.
 
 ## Status
 
