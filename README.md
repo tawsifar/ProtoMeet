@@ -55,6 +55,15 @@ Then open http://localhost:3000. No environment variables are needed.
 | [05 System Architecture (Planned)](docs/05-System-Architecture-(Planned).md) | [11 SDG Impact](docs/11-SDG-Impact.md) |
 | [06 Database Design (Planned)](docs/06-Database-Design-(Planned).md) | |
 
+## Assistive AI Tools & External Resources Used
+
+- **Claude:** Assisted in generating visual assets of the video demo.
+- **Claude Code:** Assisted throughout the overall development process.
+- **GPT Image 2.5:** Assisted in generating the project logo.
+- **CapCut & Claude:** Assisted with video editing.
+- **Claude with the Obscura Search Skill:** Assisted in researching and generating the demo data currently used in the project.
+- **Wikimedia Commons:** Source of images used in the demo project listings. Image attributions are provided in the website footer.
+
 ## License
 
 [MIT](LICENSE). Photo credits are listed on the Image credits page of the site.
