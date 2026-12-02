@@ -54,8 +54,8 @@ Sign up (Investor) → Onboarding (sectors, stages, ticket)
 
 ---
 
-## 3. Organizer: verify results
-
+## 3. Organizer: verify results (Future Plan)
+Initially, we will handle project onboarding and verification ourselves through collaboration with hackathon organizers. Once ProtoMeet grows and manual verification becomes difficult to manage, we plan to introduce a dedicated organizer verification system. This is not part of our current development scope.
 1. Open the organizer dashboard.
 2. See every project that lists the organizer's event.
 3. Verify or unverify each placement.
